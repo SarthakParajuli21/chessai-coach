@@ -1,0 +1,268 @@
+[
+  {
+    "id": "italian",
+    "family": "Italian Game",
+    "title": "Italian Game",
+    "side": "w",
+    "level": 1,
+    "idea": "Point the bishop at f7, castle quickly, and prepare d4 with c3.",
+    "lines": [
+      {
+        "name": "Italian Game: Giuoco Pianissimo, Normal",
+        "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5"
+      },
+      {
+        "name": "Italian Game: Classical Variation, Giuoco Pianissimo, Main Line",
+        "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3"
+      },
+      {
+        "name": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+        "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O d6"
+      },
+      {
+        "name": "Italian Game: Classical Variation, Greco Gambit, Traditional Line",
+        "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4"
+      }
+    ]
+  },
+  {
+    "id": "london",
+    "family": "London System",
+    "title": "London System",
+    "side": "w",
+    "level": 1,
+    "idea": "Bring the bishop to f4 before playing e3, then build a solid pawn triangle.",
+    "lines": [
+      {
+        "name": "London System, with Bd3",
+        "moves": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 Bd3"
+      },
+      {
+        "name": "London System, with Be2",
+        "moves": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 h3 c5 Be2"
+      },
+      {
+        "name": "London System: Poisoned Pawn Variation",
+        "moves": "d4 Nf6 Nf3 d5 Bf4 c5 e3 Qb6 Nc3"
+      }
+    ]
+  },
+  {
+    "id": "scotch",
+    "family": "Scotch Game",
+    "title": "Scotch Game",
+    "side": "w",
+    "level": 2,
+    "idea": "Open the center at once with d4 and develop freely around the knight on d4.",
+    "lines": [
+      {
+        "name": "Scotch Game: Classical Variation",
+        "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5"
+      },
+      {
+        "name": "Scotch Game: Schmidt Variation",
+        "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6"
+      },
+      {
+        "name": "Scotch Game: Mieses Variation",
+        "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5"
+      }
+    ]
+  },
+  {
+    "id": "ruy-lopez",
+    "family": "Ruy Lopez",
+    "title": "Ruy Lopez",
+    "side": "w",
+    "level": 3,
+    "idea": "Put lasting pressure on the knight that guards e5, then build a center with c3 and d4.",
+    "lines": [
+      {
+        "name": "Ruy Lopez: Exchange Variation",
+        "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6"
+      },
+      {
+        "name": "Ruy Lopez: Closed",
+        "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3"
+      },
+      {
+        "name": "Ruy Lopez: Closed, Breyer Defense",
+        "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nh4"
+      },
+      {
+        "name": "Ruy Lopez: Closed, Chigorin Defense",
+        "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7"
+      },
+      {
+        "name": "Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense",
+        "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8"
+      }
+    ]
+  },
+  {
+    "id": "queens-gambit",
+    "family": "Queen's Gambit Declined",
+    "title": "Queen’s Gambit",
+    "side": "w",
+    "level": 2,
+    "idea": "Offer the c-pawn to pull Black’s d-pawn away from the center.",
+    "lines": [
+      {
+        "name": "Queen's Gambit Declined: Orthodox Defense",
+        "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7"
+      },
+      {
+        "name": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
+        "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 cxd5 exd5 Bg5 c6 e3 Be7"
+      },
+      {
+        "name": "Queen's Gambit Accepted: Classical Defense, Main Line",
+        "moves": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 a6 Nc3 b5 Bb3 Bb7 O-O c5"
+      },
+      {
+        "name": "Queen's Gambit Declined: Tartakower Defense",
+        "moves": "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bg5 h6 Bh4 O-O e3 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6"
+      }
+    ]
+  },
+  {
+    "id": "caro-kann",
+    "family": "Caro-Kann Defense",
+    "title": "Caro-Kann Defense",
+    "side": "b",
+    "level": 1,
+    "idea": "Support d5 with the c-pawn, so the light-squared bishop can come out before e6.",
+    "lines": [
+      {
+        "name": "Caro-Kann Defense: Exchange Variation, Rubinstein Variation",
+        "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4"
+      },
+      {
+        "name": "Caro-Kann Defense: Classical Variation, Main Line",
+        "moves": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4"
+      },
+      {
+        "name": "Caro-Kann Defense: Advance Variation, Short Variation",
+        "moves": "e4 c6 d4 d5 e5 Bf5 Nf3"
+      },
+      {
+        "name": "Caro-Kann Defense: Panov Attack",
+        "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nc6 Nc3 Nf6 Nf3 e6 cxd5 exd5 Bb5 Bd6 Bg5 O-O O-O"
+      }
+    ]
+  },
+  {
+    "id": "french",
+    "family": "French Defense",
+    "title": "French Defense",
+    "side": "b",
+    "level": 2,
+    "idea": "Let White take space, then attack the pawn chain at d4 with c5.",
+    "lines": [
+      {
+        "name": "French Defense: Exchange Variation",
+        "moves": "e4 e6 d4 d5 exd5 exd5 Nf3"
+      },
+      {
+        "name": "French Defense: Advance Variation, Paulsen Attack",
+        "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3"
+      },
+      {
+        "name": "French Defense: Tarrasch Variation, Closed Variation, Main Line",
+        "moves": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4"
+      },
+      {
+        "name": "French Defense: Winawer Variation, Positional Variation",
+        "moves": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 a4 Nbc6 Nf3 Qa5 Qd2 Bd7"
+      }
+    ]
+  },
+  {
+    "id": "sicilian-najdorf",
+    "family": "Sicilian Defense",
+    "title": "Sicilian Najdorf",
+    "side": "b",
+    "level": 3,
+    "idea": "Trade a side pawn for White’s d-pawn. The move a6 keeps pieces off b5 and prepares b5.",
+    "lines": [
+      {
+        "name": "Sicilian Defense: Najdorf Variation, English Attack",
+        "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3"
+      },
+      {
+        "name": "Sicilian Defense: Najdorf Variation, Main Line",
+        "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7"
+      },
+      {
+        "name": "Sicilian Defense: Najdorf Variation, Opocensky Variation, Traditional Line",
+        "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O"
+      }
+    ]
+  },
+  {
+    "id": "scandinavian",
+    "family": "Scandinavian Defense",
+    "title": "Scandinavian Defense",
+    "side": "b",
+    "level": 1,
+    "idea": "Challenge e4 on the first move. The queen comes out early but has safe squares.",
+    "lines": [
+      {
+        "name": "Scandinavian Defense: Main Line, Mieses Variation",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6"
+      },
+      {
+        "name": "Scandinavian Defense: Classical Variation",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5"
+      },
+      {
+        "name": "Scandinavian Defense: Gubinsky-Melts Defense",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qd6"
+      }
+    ]
+  },
+  {
+    "id": "slav",
+    "family": "Slav Defense",
+    "title": "Slav Defense",
+    "side": "b",
+    "level": 2,
+    "idea": "Hold d5 with the c-pawn and keep the diagonal open for the light-squared bishop.",
+    "lines": [
+      {
+        "name": "Slav Defense: Czech Variation, Dutch Variation",
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O"
+      },
+      {
+        "name": "Slav Defense: Exchange Variation, Trifunovic Variation",
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 cxd5 cxd5 Nc3 Nc6 Bf4 Bf5 e3 e6 Qb3 Bb4"
+      },
+      {
+        "name": "Slav Defense: Czech Variation, Carlsbad Variation",
+        "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Nbd7 Nxc4 Qc7 g3 e5"
+      }
+    ]
+  },
+  {
+    "id": "kings-indian",
+    "family": "King's Indian Defense",
+    "title": "King’s Indian Defense",
+    "side": "b",
+    "level": 3,
+    "idea": "Let White build a big center, castle, and then strike at it with e5.",
+    "lines": [
+      {
+        "name": "King's Indian Defense: Orthodox Variation, Classical System",
+        "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1"
+      },
+      {
+        "name": "King's Indian Defense: Fianchetto Variation, Long Variation",
+        "moves": "d4 Nf6 c4 g6 Nc3 Bg7 Nf3 d6 g3 O-O Bg2 Nbd7 O-O e5 e4 Re8 h3 exd4 Nxd4 Nc5 Re1 a5"
+      },
+      {
+        "name": "King's Indian Defense: Petrosian Variation, Keres Defense",
+        "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 Nbd7 Bg5 h6 Bh4 g5 Bg3 Nh5 h4"
+      }
+    ]
+  }
+]
