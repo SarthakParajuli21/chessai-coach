@@ -49,6 +49,20 @@ test('the chosen theme survives a reload', async ({ page }) => {
   await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked()
 })
 
+test('training opens when the browser blocks storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    IDBFactory.prototype.open = () => {
+      throw new DOMException('Blocked', 'SecurityError')
+    }
+  })
+  await page.goto('/#/training/openings')
+  await expect(page.getByRole('link', { name: /Italian Game/ })).toBeVisible()
+  await page.goto('/#/training/openings/italian')
+  await expect(page.getByRole('region', { name: 'Practice' })).toBeVisible()
+  await page.goto('/#/training/endgames')
+  await expect(page.getByRole('link', { name: /King and queen/ })).toBeVisible()
+})
+
 test('makes no requests to other servers', async ({ page }) => {
   const external: string[] = []
   page.on('request', (request) => {

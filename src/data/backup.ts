@@ -10,7 +10,8 @@ import { usePreferences } from './preferences'
 const APP = 'chessai-coach'
 
 const color = z.enum(['w', 'b'])
-const time = z.number().nonnegative()
+/** Milliseconds, up to the last moment a Date can hold. */
+const time = z.number().nonnegative().max(8.64e15)
 const score = z.union([
   z.object({ kind: z.literal('cp'), cp: z.number() }),
   z.object({ kind: z.literal('mate'), moves: z.number().int().nonnegative(), winner: color }),

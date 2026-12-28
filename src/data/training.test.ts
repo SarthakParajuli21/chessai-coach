@@ -70,6 +70,13 @@ beforeEach(async () => {
   await Promise.all(db.tables.map((table) => table.clear()))
 })
 
+it.each(['2024.9999999999.01', '2024.02.31', '2024.05', ''])(
+  'falls back to the day a game was saved when its date is %j',
+  (date) => {
+    expect(ownReviews([{ ...game, date }], [review])[0]?.playedAt).toBe(NOW)
+  },
+)
+
 describe('attempts', () => {
   it('rate a puzzle once, and schedule it when it was missed', async () => {
     expect((await recordAttempt(outcome({ solved: false, mistaken: true }), NOW)).ratingAfter).toBe(

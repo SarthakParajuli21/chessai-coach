@@ -64,7 +64,10 @@ export interface LineProgress {
 /** Where the user stands with each opening line and endgame, by id. */
 export function useLineProgress(): LineProgress | undefined {
   return useLiveQuery(async () => {
-    const [attempts, cards] = await Promise.all([db.attempts.toArray(), db.cards.toArray()])
+    // Without storage the exercises still work. Each says so when it can't save a result.
+    const [attempts, cards] = await Promise.all([db.attempts.toArray(), db.cards.toArray()]).catch(
+      () => [[], []],
+    )
     const now = Date.now()
     const lines = attempts.filter(({ kind }) => kind !== 'tactics')
     return {

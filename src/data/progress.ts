@@ -1,5 +1,6 @@
 import { gameFromSans } from '@/domain/game'
 import { openingOf, type OpeningNames } from '@/domain/openings'
+import { parseDate } from '@/domain/pgn'
 import { findWeaknesses, summarize, type Weakness } from '@/domain/review'
 import { average, type OwnReview } from '@/domain/stats'
 import { db, type SavedGame, type SavedReview } from './db'
@@ -15,12 +16,11 @@ export interface Progress {
 
 /** The PGN date when it is complete, otherwise when the game was saved. */
 function playedAt({ date, createdAt }: SavedGame) {
-  const [year, month, day] = date.split('.').map(Number)
-  const saved = new Date(createdAt)
-  if (!year || !month || !day) return createdAt
-  const played = new Date(year, month - 1, day)
+  const played = parseDate(date)
   // Games from the same day keep the order they were saved in.
-  return played.toDateString() === saved.toDateString() ? createdAt : played.getTime()
+  return !played || played.toDateString() === new Date(createdAt).toDateString()
+    ? createdAt
+    : played.getTime()
 }
 
 /**

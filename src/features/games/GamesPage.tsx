@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { db, deleteGame, type SavedGame } from '@/data/db'
 import { gameFromSans } from '@/domain/game'
-import { toPgn } from '@/domain/pgn'
+import { parseDate, toPgn } from '@/domain/pgn'
 import { colorName } from '@/domain/position'
 import { summarize } from '@/domain/review'
 import { Button, ButtonLink } from '@/ui/Button'
@@ -38,10 +38,9 @@ async function loadRows(): Promise<Row[]> {
 }
 
 const formatDate = (date: string) => {
-  const [year, month, day] = date.split('.').map(Number)
-  if (!year) return 'Unknown date'
-  if (!month || !day) return String(year)
-  return new Date(year, month - 1, day).toLocaleDateString(undefined, { dateStyle: 'medium' })
+  const day = parseDate(date)
+  if (day) return day.toLocaleDateString(undefined, { dateStyle: 'medium' })
+  return /^[1-9]\d{3}\b/.exec(date)?.[0] ?? 'Unknown date'
 }
 
 export function GamesPage() {

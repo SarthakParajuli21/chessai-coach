@@ -6,7 +6,7 @@ interface ChoiceProps<T extends string> {
   value: T
   options: { value: T; label: string; description?: string }[]
   onChange: (value: T) => void
-  columns?: 1 | 3 | 2
+  columns?: 1 | 2 | 3
 }
 
 const columnClass = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { db, type SavedGame } from '@/data/db'
 import { newId } from '@/data/sessions'
-import { parsePgn, type ParsedGame, type PgnImport } from '@/domain/pgn'
+import { parsePgn, splitPgn, type ParsedGame, type PgnImport } from '@/domain/pgn'
 import { Button } from '@/ui/Button'
 import { Modal } from '@/ui/Modal'
 
@@ -36,6 +36,7 @@ export function ImportDialog({
   const [text, setText] = useState('')
   const [parsed, setParsed] = useState<PgnImport | null>(null)
   const [player, setPlayer] = useState('')
+  const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const read = (pgn: string) => {
@@ -43,13 +44,14 @@ export function ImportDialog({
       setError('Choose a file or paste a PGN first.')
       return
     }
+    // Counted first, because reading thousands of games would freeze the page.
+    if (splitPgn(pgn).length > MAX_GAMES) {
+      setError(`You can import up to ${String(MAX_GAMES)} games at a time.`)
+      return
+    }
     const result = parsePgn(pgn)
     if (result.games.length === 0) {
       setError(result.errors[0]?.message ?? 'No games were found.')
-      return
-    }
-    if (result.games.length > MAX_GAMES) {
-      setError(`You can import up to ${String(MAX_GAMES)} games at a time.`)
       return
     }
     setError(null)
@@ -57,7 +59,8 @@ export function ImportDialog({
   }
 
   const save = async () => {
-    if (!parsed) return
+    if (!parsed || saving) return
+    setSaving(true)
     const now = Date.now()
     const rows = parsed.games.map((entry, index): SavedGame => ({
       ...entry.details,
@@ -75,6 +78,7 @@ export function ImportDialog({
       onImported(rows.map(({ id }) => id))
     } catch {
       setError('The games couldn’t be saved. Your browser may be blocking storage.')
+      setSaving(false)
     }
   }
 
@@ -98,6 +102,8 @@ export function ImportDialog({
               onChange={(event) => {
                 const file = event.target.files?.[0]
                 if (!file) return
+                // So the same file can be chosen again.
+                event.target.value = ''
                 if (file.size > MAX_FILE_SIZE) {
                   setError('That file is over 5 MB. Split it into smaller files.')
                   return
@@ -184,7 +190,7 @@ export function ImportDialog({
           <p role="alert" className="text-sm text-blunder empty:hidden">
             {error}
           </p>
-          <Button type="submit" className="self-start">
+          <Button type="submit" className="self-start" disabled={saving}>
             {count === 1 ? 'Import game' : `Import ${String(count)} games`}
           </Button>
         </form>

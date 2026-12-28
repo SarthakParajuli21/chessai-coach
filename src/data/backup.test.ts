@@ -149,3 +149,10 @@ it('brings back no reminder for something learned since, or for a puzzle that is
   await restoreBackup(backup)
   expect(await db.cards.count()).toBe(0)
 })
+
+it('leaves out entries with a time that no calendar has', async () => {
+  const backup = JSON.parse(await createBackup()) as { games: SavedGame[] }
+  await clear()
+  backup.games = [game, { ...game, id: 'two', createdAt: 1e300 }]
+  expect(await restoreBackup(JSON.stringify(backup))).toMatchObject({ games: 1, skipped: 1 })
+})

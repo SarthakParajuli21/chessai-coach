@@ -149,3 +149,13 @@ export function todayPgn(now = new Date()) {
   const pad = (value: number) => String(value).padStart(2, '0')
   return `${String(now.getFullYear())}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`
 }
+
+/** The day a PGN date stands for. Null when part of it is unknown, or there is no such day. */
+export function parseDate(date: string): Date | null {
+  const match = /^(\d{4})\.(\d\d?)\.(\d\d?)$/.exec(date)
+  if (!match) return null
+  const [year = 0, month = 0, day = 0] = match.slice(1).map(Number)
+  const parsed = new Date(year, month - 1, day)
+  const exists = parsed.getFullYear() === year && parsed.getMonth() === month - 1
+  return exists ? parsed : null
+}
