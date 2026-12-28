@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+*.local
+*.log
+.env*
+test-results
+playwright-report
+.DS_Store
+
+# Data exported from the app
+*-backup-*.json
