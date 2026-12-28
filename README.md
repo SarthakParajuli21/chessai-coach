@@ -191,10 +191,17 @@ npm run test:e2e
 To use a Chromium you already have, set `PLAYWRIGHT_CHROMIUM_PATH` to its location instead of
 running the first command.
 
-### Architecture
+### Technology
 
-Built with React, TypeScript, Vite, Tailwind CSS, chess.js, react-chessboard, Stockfish.js, Dexie,
-Zustand, Zod and Recharts. Tested with Vitest, Playwright and axe.
+| Part      | Built with                                                  |
+| --------- | ----------------------------------------------------------- |
+| Interface | React, TypeScript, Tailwind CSS, React Router, Recharts     |
+| Chess     | chess.js, react-chessboard, Stockfish.js (WebAssembly)      |
+| Data      | Dexie for IndexedDB, Zustand for settings, Zod for checking |
+| Build     | Vite                                                        |
+| Tests     | Vitest, Testing Library, Playwright, axe                    |
+
+### Project structure
 
 ```text
 src/
@@ -211,6 +218,8 @@ tests/
   e2e/          Browser tests of the build
 docs/         Screenshots
 ```
+
+### Architecture
 
 - `domain/` holds plain functions, so the chess logic can be tested without a browser.
 - `engine/engineClient.ts` runs one search at a time. A cancelled search is stopped and its output
@@ -251,6 +260,10 @@ WebAssembly, which some hardened browser settings turn off.
 
 **The browser tests can't find a browser.** Run `npx playwright install chromium`, or set
 `PLAYWRIGHT_CHROMIUM_PATH`.
+
+**Browser tests that download files fail with `ENOENT`.** The Chromium that Ubuntu installs as a snap
+can't share files through `/tmp` or hidden folders. Keep the project elsewhere in your home folder,
+or use the Chromium that Playwright installs.
 
 ## Fair play
 
