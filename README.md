@@ -74,11 +74,10 @@ node --version
 ```
 
 If it is missing or older than 22.22, install a current version from the
-[Node.js download page](https://nodejs.org/en/download). Then, with this repository's address in
-place of `<repository-url>`:
+[Node.js download page](https://nodejs.org/en/download). Then:
 
 ```bash
-git clone <repository-url> chessai-coach
+git clone https://github.com/SarthakParajuli21/chessai-coach.git
 cd chessai-coach
 npm install
 npm run dev
